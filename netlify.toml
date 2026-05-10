@@ -1,8 +1,12 @@
-# Next.js на Netlify: нужен официальный плагин (иначе получится «пустой» сайт или 404).
-# В UI Netlify: Build command = npm run build, не задавайте Publish directory вручную — задаёт плагин.
+# Next.js на Netlify: официальный плагин.
+# НЕ ставьте в UI Netlify Publish directory = "/" или "." — будет ошибка:
+# "publish directory cannot be the same as the base directory".
+# Либо очистите поле Publish directory в Site settings → Build & deploy,
+# либо оставьте только этот файл: publish ниже отличается от корня репозитория.
 
 [build]
   command = "npm run build"
+  publish = ".next"
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
