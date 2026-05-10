@@ -1,0 +1,8 @@
+# Next.js на Netlify: нужен официальный плагин (иначе получится «пустой» сайт или 404).
+# В UI Netlify: Build command = npm run build, не задавайте Publish directory вручную — задаёт плагин.
+
+[build]
+  command = "npm run build"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
